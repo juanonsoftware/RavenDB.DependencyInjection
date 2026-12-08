@@ -13,12 +13,16 @@ The [appsettings.json](https://github.com/JudahGabriel/RavenDB.DependencyInjecti
     ],
     "DatabaseName": "Northwind",
     "CertFilePath": "",
+    "CertFileBase64": "",
     "CertPassword": ""
   },
 ```
 
+`CertFilePath` and `CertFileBase64` are optional.
+
 ## Startup.cs
 [Startup.cs](https://github.com/JudahGabriel/RavenDB.DependencyInjection/blob/master/Sample/Startup.cs#L36) loads the appsettings and adds a Raven `IDocumentStore` singleton to the dependency injection services.
+
 
 ```csharp
 public void ConfigureServices(IServiceCollection services)

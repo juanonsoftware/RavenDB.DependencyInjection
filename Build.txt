@@ -1,0 +1,3 @@
+dotnet pack RavenDB.DependencyInjection/RavenDB.DependencyInjection.csproj -c Release -p:PackageVersion=7.0.0 -p:GeneratePackageOnBuild=false -p:PackageId=GdNet.RavenDB.DependencyInjection
+
+dotnet nuget push .\RavenDB.DependencyInjection\bin\Release\GdNet.RavenDB.DependencyInjection.7.0.0.nupkg --api-key <API_KEY> --source https://api.nuget.org/v3/index.json

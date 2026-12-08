@@ -4,6 +4,7 @@ using Microsoft.Extensions.Options;
 using Raven.Client.Documents;
 using System;
 using System.IO;
+using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 
 namespace Raven.DependencyInjection
@@ -107,6 +108,25 @@ namespace Raven.DependencyInjection
 
         private X509Certificate2? GetCertificateFromFileSystem()
         {
+            var certFileBase64 = options?.Settings?.CertFileBase64;
+
+            if (!string.IsNullOrWhiteSpace(certFileBase64))
+            {
+                try
+                {
+                    var certBytes = Convert.FromBase64String(certFileBase64);
+                    return new X509Certificate2(certBytes, options?.Settings?.CertPassword);
+                }
+                catch (FormatException exception)
+                {
+                    throw new InvalidOperationException("The Raven certificate in CertFileBase64 is not valid Base64.", exception);
+                }
+                catch (CryptographicException exception)
+                {
+                    throw new InvalidOperationException("The Raven certificate in CertFileBase64 is invalid or could not be opened with CertPassword.", exception);
+                }
+            }
+
             var certRelativePath = options?.Settings?.CertFilePath;
 
             if (!string.IsNullOrEmpty(certRelativePath))

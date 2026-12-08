@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <RepositoryUrl>https://github.com/juanonsoftware/RavenDB.DependencyInjection</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+</Project>

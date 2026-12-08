@@ -20,11 +20,12 @@ Add a RavenSettings section to your appsettings.json:
     ],
     "DatabaseName": "Demo",
     "CertFilePath": "",
+    "CertFileBase64": "",
     "CertPassword": ""
 },
 ```
 
-Note that `CertFilePath` and `CertPassword` are optional. If you use a certificate to connect to your database, this should be a path relative to the content root. Is your certificate stored outside your code? See [manual configuration](https://github.com/JudahGabriel/RavenDB.DependencyInjection#manual-configuration).
+Note that `CertFilePath`, `CertFileBase64`, and `CertPassword` are optional. If you use a certificate to connect to your database, `CertFilePath` should be a path relative to the content root or `CertFileBase64` should contain the PFX certificate as Base64. Is your certificate stored outside your code? See [manual configuration](https://github.com/JudahGabriel/RavenDB.DependencyInjection#manual-configuration).
 
 Then in Startup.cs, tell Raven to use this database and add it to the DI container:
 

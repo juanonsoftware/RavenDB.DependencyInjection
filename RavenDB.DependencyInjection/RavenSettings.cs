@@ -22,7 +22,12 @@ namespace Raven.DependencyInjection
         /// The file path to the PFX certificate to use to connect to Raven. This should be a path relative to <see cref="IHostEnvironment.ContentRootPath"/>. For example, if the cert is named foo.pfx and in the same directory as your deployed assemblies, this should be set to "foo.pfx". If null or empty, no certificate will be used.
         /// </summary>
         public string? CertFilePath { get; set; }
-        
+
+        /// <summary>
+        /// The PFX certificate encoded as a Base64 string. This takes precedence over <see cref="CertFilePath"/> when both are configured. If null or empty, no Base64 certificate will be used.
+        /// </summary>
+        public string? CertFileBase64 { get; set; }
+
         /// <summary>
         /// The password to use for the certificate.
         /// </summary>
