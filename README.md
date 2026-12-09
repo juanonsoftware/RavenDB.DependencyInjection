@@ -1,12 +1,14 @@
-﻿# RavenDB.DependencyInjection
+﻿# GdNet.RavenDB.DependencyInjection
 Dependency Injection package for using RavenDB with ASP.NET Core.
+
+This package is a fork of [RavenDB.DependencyInjection](https://github.com/JudahGabriel/RavenDB.DependencyInjection).
 
 This package lets you configure a RavenDB `DocumentStore` and create a singleton for it in the dependency injection container. Additionally, you can configure an `IAsyncDocumentSession` (or its synchronous equivalent) to be created per scope.
 
 ## Getting Started
-Install the [RavenDB.DependencyInjection](https://www.nuget.org/packages/RavenDB.DependencyInjection) library through [NuGet](https://nuget.org).
+Install the [GdNet.RavenDB.DependencyInjection](https://www.nuget.org/packages/GdNet.RavenDB.DependencyInjection) library through [NuGet](https://nuget.org).
 ```
-Install-Package RavenDB.DependencyInjection
+Install-Package GdNet.RavenDB.DependencyInjection
 ```    
 
 ## Usage   
@@ -25,7 +27,7 @@ Add a RavenSettings section to your appsettings.json:
 },
 ```
 
-Note that `CertFilePath`, `CertFileBase64`, and `CertPassword` are optional. If you use a certificate to connect to your database, `CertFilePath` should be a path relative to the content root or `CertFileBase64` should contain the PFX certificate as Base64. Is your certificate stored outside your code? See [manual configuration](https://github.com/JudahGabriel/RavenDB.DependencyInjection#manual-configuration).
+Note that `CertFilePath`, `CertFileBase64`, and `CertPassword` are optional. If you use a certificate to connect to your database, `CertFilePath` should be a path relative to the content root or `CertFileBase64` should contain the PFX certificate as Base64. Is your certificate stored outside your code? See [manual configuration](https://github.com/juanonsoftware/RavenDB.DependencyInjection#manual-configuration).
 
 Then in Startup.cs, tell Raven to use this database and add it to the DI container:
 
@@ -67,4 +69,4 @@ services.AddRavenDbDocStore(options =>
 });
 ```
 
-View the [Sample project](https://github.com/JudahGabriel/RavenDB.DependencyInjection/tree/master/Sample) to see it all in action.
+View the [Sample project](https://github.com/juanonsoftware/RavenDB.DependencyInjection/tree/dev/v7.1/Sample) to see it all in action.

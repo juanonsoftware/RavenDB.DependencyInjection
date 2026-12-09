@@ -1,10 +1,10 @@
-﻿# RavenDB.DependencyInjection Sample
-This sample shows a Razor Pages app that uses RavenDB.DependencyInjection.
+﻿# GdNet.RavenDB.DependencyInjection Sample
+This sample shows a Razor Pages app that uses GdNet.RavenDB.DependencyInjection, a fork of [RavenDB.DependencyInjection](https://github.com/JudahGabriel/RavenDB.DependencyInjection).
 
 Three areas of interest:
 
 ## appsettings.json
-The [appsettings.json](https://github.com/JudahGabriel/RavenDB.DependencyInjection/blob/master/Sample/appsettings.json) file contains information about the Raven database we're connecting to.
+The [appsettings.json](https://github.com/juanonsoftware/RavenDB.DependencyInjection/blob/dev/v7.1/Sample/appsettings.json) file contains information about the Raven database we're connecting to.
 
 ```json
 "RavenSettings": {
@@ -21,7 +21,7 @@ The [appsettings.json](https://github.com/JudahGabriel/RavenDB.DependencyInjecti
 `CertFilePath` and `CertFileBase64` are optional.
 
 ## Startup.cs
-[Startup.cs](https://github.com/JudahGabriel/RavenDB.DependencyInjection/blob/master/Sample/Startup.cs#L36) loads the appsettings and adds a Raven `IDocumentStore` singleton to the dependency injection services.
+[Startup.cs](https://github.com/juanonsoftware/RavenDB.DependencyInjection/blob/dev/v7.1/Sample/Startup.cs#L36) loads the appsettings and adds a Raven `IDocumentStore` singleton to the dependency injection services.
 
 
 ```csharp
@@ -38,7 +38,7 @@ public void ConfigureServices(IServiceCollection services)
 ## Using Raven inside your app services
 Now that you've injected an `IDocumentStore` and `IAsyncDocumentSession` into the DI services, you can use them in your controllers, services, and Razor pages.
 
-In this sample, we've created an [OrderService](https://github.com/JudahGabriel/RavenDB.DependencyInjection/blob/master/Sample/Services/OrderService.cs) that loads orders from Raven:
+In this sample, we've created an [OrderService](https://github.com/juanonsoftware/RavenDB.DependencyInjection/blob/dev/v7.1/Sample/Services/OrderService.cs) that loads orders from Raven:
 
 ```csharp
 public class OrderService
@@ -60,12 +60,12 @@ public class OrderService
 }
 ```
 
-We [add this OrderService to our Startup.cs](https://github.com/JudahGabriel/RavenDB.DependencyInjection/blob/master/Sample/Startup.cs#L47):
+We [add this OrderService to our Startup.cs](https://github.com/juanonsoftware/RavenDB.DependencyInjection/blob/dev/v7.1/Sample/Startup.cs#L47):
 ```csharp
 services.AddScoped<OrderService>();
 ```
 
-Finally, we use this service inside our controllers, services, or Razor Pages. In this sample, we use it inside our [Index.cshtml Razor Page](https://github.com/JudahGabriel/RavenDB.DependencyInjection/blob/master/Sample/Pages/Index.cshtml#L6)
+Finally, we use this service inside our controllers, services, or Razor Pages. In this sample, we use it inside our [Index.cshtml Razor Page](https://github.com/juanonsoftware/RavenDB.DependencyInjection/blob/dev/v7.1/Sample/Pages/Index.cshtml#L6)
 ```cshtml
 @page
 @model IndexModel
