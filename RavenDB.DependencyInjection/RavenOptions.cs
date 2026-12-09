@@ -36,7 +36,7 @@ namespace Raven.DependencyInjection
         public IHostEnvironment? HostEnvironment { get; set; }
 
         /// <summary>
-        /// The certificate file for the <see cref="IDocumentStore"/>.
+        /// An externally supplied certificate for the <see cref="IDocumentStore"/>. The certificate must contain a private key. It takes precedence over configured Base64 and file sources.
         /// </summary>
         public X509Certificate2? Certificate { get; set; }
 

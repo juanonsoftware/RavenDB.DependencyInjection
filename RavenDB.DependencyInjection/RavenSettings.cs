@@ -9,7 +9,7 @@ namespace Raven.DependencyInjection
     public class RavenSettings
     {
         /// <summary>
-        /// The URLs where the database resides.
+        /// The absolute HTTP or HTTPS URLs where the database resides.
         /// </summary>
         public string[] Urls { get; set; } = Array.Empty<string>();
 
@@ -19,7 +19,7 @@ namespace Raven.DependencyInjection
         public string DatabaseName { get; set; } = string.Empty;
 
         /// <summary>
-        /// The file path to the PFX certificate to use to connect to Raven. This should be a path relative to <see cref="IHostEnvironment.ContentRootPath"/>. For example, if the cert is named foo.pfx and in the same directory as your deployed assemblies, this should be set to "foo.pfx". If null or empty, no certificate will be used.
+        /// The PFX certificate path to use to connect to Raven. Relative paths are resolved against <see cref="IHostEnvironment.ContentRootPath"/>; absolute paths remain absolute. For example, "Certificates/foo.pfx" or "D:\\Keys\\foo.pfx" may be used. Files outside the content root are allowed. If null or empty, no file certificate will be used.
         /// </summary>
         public string? CertFilePath { get; set; }
 

@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using Raven.Client.Documents;
 using Raven.Client.Documents.Session;
@@ -34,7 +35,12 @@ namespace Raven.DependencyInjection
             Action<RavenOptions> options)
         {
             services.Configure(options);
+            services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<RavenOptions>, RavenOptionsValidator>());
+            services.TryAddSingleton<IRavenCertificateProvider, RavenCertificateProvider>();
+
+
             services.ConfigureOptions<RavenOptionsSetup>();
+
             services.AddSingleton(sp =>
             {
                 var setup = sp.GetRequiredService<IOptions<RavenOptions>>().Value;

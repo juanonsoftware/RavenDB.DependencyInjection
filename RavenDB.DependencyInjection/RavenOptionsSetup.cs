@@ -3,9 +3,6 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Raven.Client.Documents;
 using System;
-using System.IO;
-using System.Security.Cryptography;
-using System.Security.Cryptography.X509Certificates;
 
 namespace Raven.DependencyInjection
 {
@@ -16,7 +13,7 @@ namespace Raven.DependencyInjection
     {
         private readonly IHostEnvironment host;
         private readonly IConfiguration config;
-        private RavenOptions? options;
+        private readonly IRavenCertificateProvider certificateProvider;
 
         /// <summary>
         /// The constructor for <see cref="RavenOptionsSetup"/>.
@@ -26,10 +23,26 @@ namespace Raven.DependencyInjection
         public RavenOptionsSetup(
             IHostEnvironment hosting,
             IConfiguration configuration)
+            : this(hosting, configuration, new RavenCertificateProvider(hosting))
+        {
+        }
+
+        /// <summary>
+        /// The constructor for <see cref="RavenOptionsSetup"/>.
+        /// </summary>
+        /// <param name="hosting"></param>
+        /// <param name="configuration"></param>
+        /// <param name="certificateProvider"></param>
+        public RavenOptionsSetup(
+            IHostEnvironment hosting,
+            IConfiguration configuration,
+            IRavenCertificateProvider certificateProvider)
         {
             host = hosting;
             config = configuration;
+            this.certificateProvider = certificateProvider ?? throw new ArgumentNullException(nameof(certificateProvider));
         }
+
 
         /// <summary>
         /// The default configuration if needed.
@@ -63,23 +76,20 @@ namespace Raven.DependencyInjection
         /// <param name="options"></param>
         public void PostConfigure(string? name, RavenOptions options)
         {
-            this.options = options;
-
             if (options.Certificate == null)
             {
-                options.Certificate = GetCertificateFromFileSystem();
-                this.options.Certificate = options.Certificate;
+                options.Certificate = certificateProvider.GetCertificate(options);
             }
 
             if (options.GetDocumentStore == null)
             {
-                options.GetDocumentStore = GetDocumentStore;
+                options.GetDocumentStore = configureDbStore => GetDocumentStore(options, configureDbStore);
             }
         }
 
-        private IDocumentStore GetDocumentStore(Action<IDocumentStore>? configureDbStore)
+        private static IDocumentStore GetDocumentStore(RavenOptions options, Action<IDocumentStore>? configureDbStore)
         {
-            if (string.IsNullOrEmpty(options?.Settings?.DatabaseName))
+            if (string.IsNullOrWhiteSpace(options.Settings?.DatabaseName))
             {
                 throw new InvalidOperationException("You haven't configured a DatabaseName. Ensure your appsettings.json contains a RavenSettings section.");
             }
@@ -90,7 +100,7 @@ namespace Raven.DependencyInjection
 
             var documentStore = new DocumentStore
             {
-                Urls = options.Settings.Urls,
+                Urls = (string[])options.Settings.Urls.Clone(),
                 Database = options.Settings.DatabaseName
             };
 
@@ -106,41 +116,5 @@ namespace Raven.DependencyInjection
             return documentStore;
         }
 
-        private X509Certificate2? GetCertificateFromFileSystem()
-        {
-            var certFileBase64 = options?.Settings?.CertFileBase64;
-
-            if (!string.IsNullOrWhiteSpace(certFileBase64))
-            {
-                try
-                {
-                    var certBytes = Convert.FromBase64String(certFileBase64);
-                    return new X509Certificate2(certBytes, options?.Settings?.CertPassword);
-                }
-                catch (FormatException exception)
-                {
-                    throw new InvalidOperationException("The Raven certificate in CertFileBase64 is not valid Base64.", exception);
-                }
-                catch (CryptographicException exception)
-                {
-                    throw new InvalidOperationException("The Raven certificate in CertFileBase64 is invalid or could not be opened with CertPassword.", exception);
-                }
-            }
-
-            var certRelativePath = options?.Settings?.CertFilePath;
-
-            if (!string.IsNullOrEmpty(certRelativePath))
-            {
-                var certFilePath = Path.Combine(options?.HostEnvironment?.ContentRootPath ?? string.Empty, certRelativePath);
-                if (!File.Exists(certFilePath))
-                {
-                    throw new InvalidOperationException($"The Raven certificate file, {certRelativePath} is missing. Expected it at {certFilePath}.");
-                }
-
-                return new X509Certificate2(certFilePath, options?.Settings?.CertPassword);
-            }
-
-            return null;
-        }
     }
 }
